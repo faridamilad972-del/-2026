@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>نتيجه مدرسه الشمامسه 2026</title>
+</head>
+
+<body>
+
+<h1>كنيسه السيده العذراء و مارمرقس و الاباء الرسل - سكينه</h1>
+<h3>نتيجه مدرسه الشمامسه 2026</h3>
+
+<input id="code" type="text" placeholder="اكتب الكود">
+
+<button onclick="showResult()">بحث</button>
+
+
+<div id="result"></div>
+
+
+<script>
+
+const students = [
+
+{
+code:"11022",
+name:"استافروس كيرلس فتحي",
+
+// الترم الأول
+alhan1:133,
+taqs1:38.5,
+kopty1:38.5,
+mazamir1:40,
+attendance1:45,
+total1:295,
+
+
+// الترم الثاني
+alhan2:70,
+taqs2:36,
+kopty2:40,
+mazamir2:39,
+attendance2:50,
+total2:235
+
+},
+{
+code:"11122",
+name:"توماس مينا لمعي ",
+
+// الترم الأول
+alhan1:126,
+taqs1:40,
+kopty1:34,
+mazamir1:40,
+attendance1:45,
+total1:285,
+
+// الترم الثاني
+alhan2:71,
+taqs2:26,
+kopty2:20,
+mazamir2:37,
+attendance2:40,
+total2:199
+
+},
+{
+code:"11222",
+name:"جويس عماد مجدي ",
+
+// الترم الأول
+alhan1:55,
+taqs1:22.5,
+kopty1:11,
+mazamir1:10,
+attendance1:42,
+total1:152.5,
+
+// الترم الثاني
+alhan2:40,
+taqs2:20,
+kopty2:20,
+mazamir2:20,
+attendance2:45,
+total2:158
+
+},
+
+{
+code:"11322",
+name:" جيروم مينا سمير",
+
+// الترم الأول
+alhan1:90,
+taqs1:36,
+kopty1:40,
+mazamir1:40,
+attendance1:45,
+total1:251,
+
+// الترم الثاني
+alhan2:75,
+taqs2:37,
+kopty2:40,
+mazamir2:39,
+attendance2:50,
+total2:241
+
+},
+
+{
+code:"11422",
+name:" روفانيو ميلاد صموئيل",
+
+// الترم الأول
+alhan1:37,
+taqs1:38,
+kopty1:10,
+mazamir1:40,
+attendance1:45,
+total1:170,
+
+// الترم الثاني
+alhan2:64,
+taqs2:25,
+kopty2:20,
+mazamir2:38,
+attendance2:44,
+total2:191
+
+},
+
+{
+code:"11522",
+name:" كاراس مينا فتحي",
+
+// الترم الأول
+alhan1:127,
+taqs1:36.5,
+kopty1:27.5,
+mazamir1:35,
+attendance1:45,
+total1:272,
+
+// الترم الثاني
+alhan2:66,
+taqs2:35,
+kopty2:33,
+mazamir2:38,
+attendance2:42,
+total2:216
+
+},
+
+{
+code:"11622",
+name:" كاراس ميلاد صموئيل",
+
+// الترم الأول
+alhan1:94,
+taqs1:35,
+kopty1:20,
+mazamir1:40,
+attendance1:50,
+total1:239,
+
+// الترم الثاني
+alhan2:64,
+taqs2:28,
+kopty2:20,
+mazamir2:37,
+attendance2:42,
+total2:201
+
+},
+
+{
+code:"11722",
+name:"مارك ممدوح ",
+
+// الترم الأول
+alhan1:100,
+taqs1:38,
+kopty1:33,
+mazamir1:30,
+attendance1:45,
+total1:250,
+
+// الترم الثاني
+alhan2:64,
+taqs2:32,
+kopty2:37,
+mazamir2:38,
+attendance2:48,
+total2:219
+
+},
+
+{
+code:"11822",
+name:" ماروسكا مينا فتحي",
+
+// الترم الأول
+alhan1:108,
+taqs1:31.5,
+kopty1:20,
+mazamir1:35,
+attendance1:40,
+total1:234.5,
+
+// الترم الثاني
+alhan2:62,
+taqs2:28,
+kopty2:23,
+mazamir2:35,
+attendance2:42,
+total2:190
+
+},
+{
+
+code:"21022",
+name:"بيشوي مينا سامي ",
+
+// الترم الأول
+alhan1:104,
+taqs1:28,
+kopty1:37,
+mazamir1:40,
+attendance1:45,
+total1:254,
+
+// الترم الثاني
+alhan2:71,
+taqs2:38,
+kopty2:38,
+mazamir2:40,
+attendance2:48,
+total2:235
+
+},
+{
+
+code:"21122",
+name:"توماس روماني خلف ",
+
+// الترم الأول
+alhan1:65,
+taqs1:31,
+kopty1:27,
+mazamir1:20,
+attendance1:40,
+total1:183,
+
+// الترم الثاني
+alhan2:55,
+taqs2:34,
+kopty2:33,
+mazamir2:38,
+attendance2:40,
+total2:200
+
+},
+{
+
+code:"21222",
+name:" جون ريمون فتحي",
+
+// الترم الأول
+alhan1:81,
+taqs1:23,
+kopty1:32,
+mazamir1:20,
+attendance1:45,
+total1:207,
+
+// الترم الثاني
+alhan2:61,
+taqs2:22,
+kopty2:25,
+mazamir2:35,
+attendance2:48,
+total2:191
+
+},
+{
+
+code:"21322",
+name:"جوستاف مينا سمير ",
+
+// الترم الأول
+alhan1:133,
+taqs1:40,
+kopty1:40,
+mazamir1:40,
+attendance1:45,
+total1:298,
+
+// الترم الثاني
+alhan2:74,
+taqs2:40,
+kopty2:40,
+mazamir2:39,
+attendance2:50,
+total2:243
+
+},
+{
+
+code:"21422",
+name:"جوستاف عماد مجدي ",
+
+// الترم الأول
+alhan1:55,
+taqs1:20,
+kopty1:20,
+mazamir1:15,
+attendance1:42,
+total1:142.5,
+
+// الترم الثاني
+alhan2:55,
+taqs2:20,
+kopty2:20,
+mazamir2:34,
+attendance2:45,
+total2:174
+
+},
+{
+
+code:"21522",
+name:"جايدن وائل جمال ",
+
+// الترم الأول
+alhan1:106,
+taqs1:30,
+kopty1:34,
+mazamir1:35,
+attendance1:45,
+total1:251,
+
+// الترم الثاني
+alhan2:67,
+taqs2:33,
+kopty2:38,
+mazamir2:39,
+attendance2:50,
+total2:227
+
+},
+{
+
+code:"21622",
+name:"روفائيل جوزيف ميلاد ",
+
+// الترم الأول
+alhan1:90,
+taqs1:31,
+kopty1:32,
+mazamir1:35,
+attendance1:50,
+total1:237,
+
+// الترم الثاني
+alhan2:64,
+taqs2:37,
+kopty2:28,
+mazamir2:39,
+attendance2:50,
+total2:218
+
+},
+{
+
+code:"21722",
+name:"شنوده مينا فتحي ",
+
+// الترم الأول
+alhan1:112,
+taqs1:28.5,
+kopty1:33,
+mazamir1:35,
+attendance1:45,
+total1:254,
+
+// الترم الثاني
+alhan2:74,
+taqs2:27,
+kopty2:33,
+mazamir2:40,
+attendance2:50,
+total2:224
+
+},
+{
+
+code:"21822",
+name:"فيلوباتيرجون جمال  ",
+
+// الترم الأول
+alhan1:114,
+taqs1:33,
+kopty1:37.5,
+mazamir1:30,
+attendance1:35,
+total1:249,
+
+// الترم الثاني
+alhan2:70,
+taqs2:31,
+kopty2:38,
+mazamir2:39,
+attendance2:46,
+total2:224
+
+},
+{
+
+code:"21922",
+name:"فام نظير جرجس ",
+
+// الترم الأول
+alhan1:63,
+taqs1:30,
+kopty1:29,
+mazamir1:28,
+attendance1:45,
+total1:195,
+
+// الترم الثاني
+alhan2:47,
+taqs2:30,
+kopty2:27,
+mazamir2:38,
+attendance2:45,
+total2:188
+
+},
+{
+
+code:"22022",
+name:"كاراس عماد فوزي ",
+
+// الترم الأول
+alhan1:133,
+taqs1:39,
+kopty1:40,
+mazamir1:40,
+attendance1:45,
+total1:297,
+
+// الترم الثاني
+alhan2:75,
+taqs2:37,
+kopty2:40,
+mazamir2:40,
+attendance2:50,
+total2:242
+
+},
+{
+
+code:"22122",
+name:"كاراس ممدوح كامل ",
+
+// الترم الأول
+alhan1:90,
+taqs1:31,
+kopty1:33,
+mazamir1:25,
+attendance1:40,
+total1:220,
+
+// الترم الثاني
+alhan2:57,
+taqs2:23,
+kopty2:29,
+mazamir2:32,
+attendance2:40,
+total2:181
+
+},
+{
+
+code:"22222",
+name:"كيرلس هاني كامل ",
+
+// الترم الأول
+alhan1:105,
+taqs1:28.5,
+kopty1:15,
+mazamir1:35,
+attendance1:30,
+total1:214,
+
+// الترم الثاني
+alhan2:79,
+taqs2:29,
+kopty2:24,
+mazamir2:38,
+attendance2:48,
+total2:218
+
+},
+{
+
+code:"22322",
+name:"ميلاد صموئيل ميلاد ",
+
+// الترم الأول
+alhan1:42,
+taqs1:32,
+kopty1:20,
+mazamir1:20,
+attendance1:45,
+total1:162,
+
+// الترم الثاني
+alhan2:69,
+taqs2:24,
+kopty2:30,
+mazamir2:35,
+attendance2:45,
+total2:203
+
+},
+{
+
+code:"22422",
+name:"كيرلس مينا سامي ",
+
+// الترم الأول
+alhan1:91,
+taqs1:33.5,
+kopty1:31,
+mazamir1:35,
+attendance1:50,
+total1:240.5,
+
+// الترم الثاني
+alhan2:71,
+taqs2:38,
+kopty2:37,
+mazamir2:40,
+attendance2:46,
+total2:232
+
+},
+{
+
+code:"22522",
+name:" مينا ميلاد جاد الله",
+
+// الترم الأول
+alhan1:117,
+taqs1:35.5,
+kopty1:40,
+mazamir1:40,
+attendance1:45,
+total1:277.5,
+
+// الترم الثاني
+alhan2:75,
+taqs2:32,
+kopty2:40,
+mazamir2:40,
+attendance2:45,
+total2:232
+
+},
+{
+
+code:"22622",
+name:"مكسيموس ميلاد عزيز ",
+
+// الترم الأول
+alhan1:60,
+taqs1:33,
+kopty1:33,
+mazamir1:38,
+attendance1:45,
+total1:209,
+
+// الترم الثاني
+alhan2:66,
+taqs2:37,
+kopty2:26,
+mazamir2:39,
+attendance2:48,
+total2:216
+
+},
+{
+
+code:"22722",
+name:"يوسف ممدوح هايل ",
+
+// الترم الأول
+alhan1:115,
+taqs1:35,
+kopty1:35,
+mazamir1:20,
+attendance1:40,
+total1:245,
+
+// الترم الثاني
+alhan2:66,
+taqs2:23,
+kopty2:28,
+mazamir2:38,
+attendance2:48,
+total2:203
+
+}
+
+
+
+
+
+];
+
+
+function showResult(){
+
+const code = document.getElementById("code").value;
+
+
+const student = students.find(function(item){
+
+return item.code === code;
+
+});
+
+
+if(student){
+
+
+document.getElementById("result").innerHTML = `
+
+
+<h2>الاسم: ${student.name}</h2>
+
+
+<h3>الترم الأول</h3>
+
+<p>الألحان: ${student.alhan1}</p>
+<p>الطقس: ${student.taqs1}</p>
+<p>القبطي: ${student.kopty1}</p>
+<p>المزامير: ${student.mazamir1}</p>
+<p>الحضور: ${student.attendance1}</p>
+
+<h3>الإجمالي: ${student.total1}</h3>
+
+
+
+<hr>
+
+
+
+<h3>الترم الثاني</h3>
+
+<p>الألحان: ${student.alhan2}</p>
+<p>الطقس: ${student.taqs2}</p>
+<p>القبطي: ${student.kopty2}</p>
+<p>المزامير: ${student.mazamir2}</p>
+<p>الحضور: ${student.attendance2}</p>
+
+<h3>الإجمالي: ${student.total2}</h3>
+
+
+`;
+
+}
+
+else{
+
+
+document.getElementById("result").innerHTML =
+"الكود غير موجود";
+
+
+}
+
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>
+
